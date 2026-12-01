@@ -5,9 +5,9 @@ configuration A (X25519) and B (`X25519MLKEM768`), which C calls we need, and wh
 built-in tools can and cannot benchmark. Read from the 3.5.9 source tree and checked on a
 development machine ([results.md](../results.md)); **not yet run on a Pi**.
 
-**Sources**: [openssl-3-5-9](sources.md#openssl-3-5-9), [fips-203](sources.md#fips-203), [debian-openssl-tracker](sources.md#debian-openssl-tracker)
+**Sources**: [openssl-3-5-9](sources.md#openssl-3-5-9), [fips-203](sources.md#fips-203), [debian-openssl-tracker](sources.md#debian-openssl-tracker), [rfc-9846](sources.md#rfc-9846), [rfc-10024](sources.md#rfc-10024)
 
-**Last updated**: 2026-10-11
+**Last updated**: 2026-11-30
 
 ---
 
@@ -106,11 +106,22 @@ Measured on a development machine with ECDSA P-256 and tickets off ([results.md]
 
 The ServerHello grows by exactly the ML-KEM-768 ciphertext (1,088 B, FIPS 203, see [ML-KEM](ml-kem.md)).
 The ClientHello grows by 1,176 B, 8 B less than the 1,184 B encapsulation key; the reason is not yet
-known. Key shares by arithmetic (estimate, X25519 is 32 B in `providers/implementations/keymgmt/mlx_kmgmt.c`):
-client 1,184 + 32 = 1,216 B, server 1,088 + 32 = 1,120 B. The group's IANA ID is 4588 (0x11EC)
-(`ssl/t1_trce.c`). The Pure ML-KEM groups `MLKEM512`, `MLKEM768` and `MLKEM1024` also appear in
+known. RFC 10024 specifies the key shares: client 1,184 + 32 = 1,216 B, server 1,088 + 32 = 1,120 B
+([rfc-10024 §4.1, §4.2](sources.md#rfc-10024), spec). The server side matches our measurement exactly (1,120 − 32 = 1,088 B).
+The client share grows by 1,184 B, so the measured 1,176 B is 8 B short, and the RFC does not explain the 8 B: the cause
+lies elsewhere in the ClientHello. The group's IANA ID is 4588 (0x11EC) ([rfc-10024 §7.1](sources.md#rfc-10024); also
+`ssl/t1_trce.c`). The Pure ML-KEM groups `MLKEM512`, `MLKEM768` and `MLKEM1024` also appear in
 `openssl list -tls1_3 -tls-groups`; they are a TLS handshake, which is **not** the optional Config C
 primitive benchmark.
+
+## What the TLS 1.3 RFC says about this
+
+The TLS 1.3 specification is now RFC 9846, which obsoletes RFC 8446 ([rfc-9846 §1.2](sources.md#rfc-9846)); see [RFC 9846](src-rfc-9846.md). Two points bear on our configurations:
+
+- Its downgrade protection (server random value) covers the protocol **version**, not the key-exchange group ([rfc-9846 §4.2.3](sources.md#rfc-9846)). Refusing a classical group is therefore a matter of our configuration, which is why the group is pinned on **both** ends, as the T04 result above shows.
+- Reusing a key share between connections is forbidden ([rfc-9846 §4.3.8](sources.md#rfc-9846)), so each benchmark handshake must make fresh key material, as T10 does.
+
+RFC 9846 does not define the hybrid group; [RFC 10024](src-rfc-10024.md) does. It also requires the server to check the client's encapsulation key and the client to check the ciphertext length, aborting with `illegal_parameter` on failure ([rfc-10024 §4.2](sources.md#rfc-10024)). OpenSSL does this, not our code.
 
 ## Demos we can start from
 
@@ -141,6 +152,8 @@ Covered elsewhere: [certificates and the Pi clock](certificates-and-time.md) and
 ## Related pages
 
 - [ML-KEM](ml-kem.md)
+- [RFC 9846 (TLS 1.3)](src-rfc-9846.md)
+- [RFC 10024 (hybrid groups)](src-rfc-10024.md)
 - [Certificates and the Pi clock](certificates-and-time.md)
 - [TCP under loss](tcp-under-loss.md)
 - [Hybrid mode](decisions/hybrid-mode.md)

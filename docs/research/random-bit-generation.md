@@ -4,9 +4,9 @@
 `getrandom()` is not one as deployed, how to state that deviation, and what a
 conforming `rng.c` backend would need.
 
-**Sources**: [sp-800-90a](sources.md#sp-800-90a), [sp-800-90b](sources.md#sp-800-90b), [sp-800-90c](sources.md#sp-800-90c), [sp-800-133r3-ipd](sources.md#sp-800-133r3-ipd), [fips-203](sources.md#fips-203), [fips-204](sources.md#fips-204), [sp-800-232](sources.md#sp-800-232)
+**Sources**: [sp-800-90a](sources.md#sp-800-90a), [sp-800-90b](sources.md#sp-800-90b), [sp-800-90c](sources.md#sp-800-90c), [sp-800-133r3-ipd](sources.md#sp-800-133r3-ipd), [fips-203](sources.md#fips-203), [fips-204](sources.md#fips-204), [sp-800-232](sources.md#sp-800-232), [rfc-10024](sources.md#rfc-10024)
 
-**Last updated**: 2026-10-08
+**Last updated**: 2026-11-30
 
 ---
 
@@ -93,6 +93,10 @@ validated entropy source *(outside knowledge, needs source)*.
 one-file change: call a FIPS-validated library's SP 800-90A DRBG, instantiated at
 ≥ 192 bits from a validated entropy source. Whether that is in scope depends on
 [Q1](open-questions.md#q1-how-nist-compliant-must-the-project-be).
+
+## Hybrid TLS groups
+
+In the TLS hybrid groups, ML-KEM's encapsulation randomness is recovered by the client, so a weak generator exposes more than it would with ECDH alone; the RFC tells implementers to follow the RBG guidance ([rfc-10024 §6](sources.md#rfc-10024)). See [RFC 10024](src-rfc-10024.md).
 
 ## Related pages
 

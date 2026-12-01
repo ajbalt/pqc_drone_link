@@ -13,7 +13,7 @@ extension.
 
 | Relevance | Pages |
 |-----------|-------|
-| Useful for the mandatory system | [Raspberry Pi 4](raspberry-pi-4.md), [Pico 2](pico-2.md), [Pico 2 pinout](pico-2-pinout.md), [RP2350](rp2350.md), [MPU-6050](mpu-6050.md), [MPU-6050 registers](mpu-6050-registers.md), [SSD1306](ssd1306.md), [OpenSSL TLS 1.3](openssl-tls13-hybrid.md), [certificates and time](certificates-and-time.md), [TCP under loss](tcp-under-loss.md), [ML-KEM](ml-kem.md), [FIPS 203](src-fips-203.md), [key management](key-management.md), [random bit generation](random-bit-generation.md), [ML-DSA](ml-dsa.md) (why the certificate is not PQ authentication) |
+| Useful for the mandatory system | [Raspberry Pi 4](raspberry-pi-4.md), [Pico 2](pico-2.md), [Pico 2 pinout](pico-2-pinout.md), [RP2350](rp2350.md), [MPU-6050](mpu-6050.md), [MPU-6050 registers](mpu-6050-registers.md), [SSD1306](ssd1306.md), [OpenSSL TLS 1.3](openssl-tls13-hybrid.md), [RFC 9846](src-rfc-9846.md), [RFC 10024](src-rfc-10024.md), [certificates and time](certificates-and-time.md), [TCP under loss](tcp-under-loss.md), [ML-KEM](ml-kem.md), [FIPS 203](src-fips-203.md), [key management](key-management.md), [random bit generation](random-bit-generation.md), [ML-DSA](ml-dsa.md) (why the certificate is not PQ authentication) |
 | Background for the Ascon extension | [Ascon](ascon.md), [key derivation](key-derivation.md), [KEM usage](kem-usage.md), [rekeying](rekeying.md), SP 800-227, SP 800-232, SP 800-56C |
 | Out of scope (radios and MAVLink) | [LoRa](lora.md), [SiK radios](sik-radios.md), [MAVLink](mavlink.md) |
 

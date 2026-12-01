@@ -3,9 +3,9 @@
 **Summary**: Whether to add a stretch-goal mode that combines X25519 and ML-KEM-768 in
 one handshake, and if so, how to combine their shared secrets safely.
 
-**Sources**: [fips-203](../sources.md#fips-203), [sp-800-227](../sources.md#sp-800-227), [sp-800-56c](../sources.md#sp-800-56c), [sp-800-133r3-ipd](../sources.md#sp-800-133r3-ipd)
+**Sources**: [fips-203](../sources.md#fips-203), [sp-800-227](../sources.md#sp-800-227), [sp-800-56c](../sources.md#sp-800-56c), [sp-800-133r3-ipd](../sources.md#sp-800-133r3-ipd), [rfc-9846](../sources.md#rfc-9846), [rfc-10024](../sources.md#rfc-10024)
 
-**Last updated**: 2026-10-10
+**Last updated**: 2026-11-30
 
 **Status**: Decided 2026-10-10
 
@@ -14,6 +14,8 @@ one handshake, and if so, how to combine their shared secrets safely.
 ---
 
 > **Outcome (2026-10-10).** The custom hybrid combiner options below are no longer needed for the mandatory system. They stay as background.
+>
+> TLS 1.3 is now specified in RFC 9846, whose key-exchange wording allows KEM-based exchange ([rfc-9846 §1.2](../sources.md#rfc-9846); [summary](../src-rfc-9846.md)). The hybrid group itself is defined in RFC 10024: `X25519MLKEM768`, code point 0x11EC, recommended ([rfc-10024 §7.1](../sources.md#rfc-10024); [summary](../src-rfc-10024.md)).
 
 ## Why it matters
 
@@ -82,5 +84,7 @@ use X-Wing or the SP 800-227 §4.6.3 combiner, never KDF(K1, K2).
 ## Related pages
 
 - [ML-KEM](../ml-kem.md)
+- [RFC 9846 (TLS 1.3)](../src-rfc-9846.md)
+- [RFC 10024 (hybrid groups)](../src-rfc-10024.md)
 - [Key derivation](../key-derivation.md)
 - [KDF construction](kdf-construction.md)

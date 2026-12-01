@@ -3,6 +3,22 @@
 Append-only record of every change to the research wiki, newest first. The format is
 described in [README.md](README.md#log-entry-format).
 
+## 2026-11-30 — Ingest: RFC 10024 (hybrid groups for TLS 1.3)
+
+- **Source**: `rfc-10024` (Kwiatkowski, Kampanakis, Westerbaan, Stebila, August 2026), docling (38 s, 20,623 characters). Docling dropped the capitalised requirement keywords; requirement strength was not relied on.
+- **Created**: `src-rfc-10024.md`.
+- **Updated**: `sources.md`, `index.md`, `src-rfc-9846.md`, `openssl-tls13-hybrid.md`, `decisions/hybrid-mode.md` and `random-bit-generation.md`.
+- **Contradictions**: none. The key-share sizes in `openssl-tls13-hybrid.md` moved from our estimate to spec, and the server-side growth matches our measurement. The 8 B shortfall on the client side is not explained by the RFC.
+- **Gaps**: RFC 9954 (hybrid framework) and RFC 9794 (terminology) are not in the wiki.
+
+## 2026-11-30 — Ingest: RFC 9846 (TLS 1.3)
+
+- **Source**: `rfc-9846` (Rescorla, July 2026), docling (449 s, 310,125 characters). Docling dropped the capitalised requirement keywords from the body text; requirement strength was not relied on.
+- **Created**: `src-rfc-9846.md`.
+- **Updated**: `sources.md`, `index.md`, `openssl-tls13-hybrid.md` and `decisions/hybrid-mode.md`.
+- **Contradictions**: none with existing pages. RFC 9846 obsoletes RFC 8446, so any citation of RFC 8446 for TLS 1.3 is out of date.
+- **Gaps**: the RFC does not define the `X25519MLKEM768` group; its defining IETF document is not yet ingested. The mandatory key-exchange groups in §9.1 were scrambled by extraction.
+
 ## 2026-10-11 — Ingest: SSD1306 datasheet
 
 - **Source**: `ssd1306-datasheet` (Solomon Systech, Advance Information, Apr 2008), docling (273 s, 265,588

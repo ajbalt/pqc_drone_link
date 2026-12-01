@@ -153,6 +153,16 @@ Entry format:
 - **File**: `raw/RP-008301-DS-1-Pico-2-Pinout.pdf` (on the source drive)
 - **Ingested**: 2026-10-11, docling gave only the title and legend; the pin labels are vector outlines, so pins were read from a rendered image of the page (pypdfium2) and checked by the lead
 
+### rfc-10024
+
+- **Title**: RFC 10024, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3
+- **Authors / org**: Kwiatkowski K (PQShield), Kampanakis P (AWS), Westerbaan B E (Cloudflare), Stebila D (University of Waterloo)
+- **Year**: 2026 (August; Standards Track)
+- **URL / DOI**: https://www.rfc-editor.org/rfc/rfc10024
+- **Licence**: IETF Trust; paraphrase, short quotes only
+- **File**: `raw/IETF.RFC10024.pdf`
+- **Ingested**: 2026-11-30, docling (20,623 characters, 38 s). The extraction dropped the capitalised requirement keywords (MUST, SHOULD) from the body text, so check the PDF before quoting a requirement's strength
+
 ### rfc-6298
 
 - **Title**: RFC 6298, Computing TCP's Retransmission Timer
@@ -162,6 +172,16 @@ Entry format:
 - **Licence**: IETF Trust; short quotes
 - **File**: none (web)
 - **Ingested**: 2026-10-11, fetched; sections 2.1, 2.5, 5.5 and 5.7 read
+
+### rfc-9846
+
+- **Title**: RFC 9846, The Transport Layer Security (TLS) Protocol Version 1.3 (obsoletes RFC 8446)
+- **Authors / org**: Rescorla E (IETF, Independent)
+- **Year**: 2026 (July; Standards Track)
+- **URL / DOI**: https://www.rfc-editor.org/rfc/rfc9846
+- **Licence**: IETF Trust; paraphrase, short quotes only
+- **File**: `raw/IETF.RFC9846.pdf`
+- **Ingested**: 2026-11-30, docling (310,125 characters, 449 s). The extraction dropped the capitalised requirement keywords (MUST, SHOULD, MAY) from the body text, so check the PDF before quoting a requirement's strength
 
 ### rfd900-datasheet
 
